@@ -30,10 +30,10 @@ flowchart TD
 |---|---|
 | 法规来源文件（[source-index.csv](legal-corpus/source-index.csv)） | 5 |
 | 结构化法律规范（[norms/](norms/)） | 11 |
-| 机器可读控制项（[clause-to-control.yml](mappings/clause-to-control.yml)） | 12 |
-| 按最终自动化程度划分的控制项 | 完全自动 2 · 部分自动 1 · 需人工复核 9 |
-| 验证用例（[validation-cases.yml](examples/validation-cases.yml)） | 30 |
-| 边界测试（[boundary-diagnostics.yml](examples/boundary-diagnostics.yml)） | 13 |
+| 机器可读控制项（[clause-to-control.yml](mappings/clause-to-control.yml)） | 13 |
+| 按最终自动化程度划分的控制项 | 完全自动 2 · 部分自动 1 · 需人工复核 10 |
+| 验证用例（[validation-cases.yml](examples/validation-cases.yml)） | 31 |
+| 边界诊断（[boundary-diagnostics.yml](examples/boundary-diagnostics.yml)） | 13 |
 
 [![CI](https://github.com/yuxuancheng123-spec/china-aigc-compliance-evidence/actions/workflows/ci.yml/badge.svg)](https://github.com/yuxuancheng123-spec/china-aigc-compliance-evidence/actions/workflows/ci.yml)
 
