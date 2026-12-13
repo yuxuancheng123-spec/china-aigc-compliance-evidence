@@ -185,7 +185,7 @@ python -m src.evaluator
 python -m pytest
 ```
 
-**Replay the boundary tests** with `python -m src.replay`. The JSON report compares the current evaluator with expected routing and shows each machine result and reason. Of the 11 cases with a recorded historical result, five were wrong under the rules as written at the time; two more changed later because of a legal design decision (the complaint-duty split and the GB first-write rule). Two later cases have no historical result. The command reads the stored baseline and recomputes all 13 current outcomes directly, including deliberately incomplete records. A current mismatch returns a nonzero exit code.
+**Replay the boundary tests** with `python -m src.replay`. The JSON report compares the current evaluator with expected routing and shows each machine result and reason. Of the 11 counterexamples with a recorded historical result, seven deviated from the expected route; they trace to five defects, all fixed. Two later cases have no historical result. The command reads the stored baseline and recomputes all 13 current outcomes directly, including deliberately incomplete records. A current mismatch returns a nonzero exit code.
 
 One-command end-to-end demo (clause -> norm -> control -> evaluation):
 

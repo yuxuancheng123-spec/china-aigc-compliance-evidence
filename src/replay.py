@@ -20,21 +20,16 @@ def replay() -> dict:
             "case_id": case["case_id"],
             "control_id": case["control_id"],
             "recorded_9694fb3": case["before_fix_9694fb3"],
-            "changed_by": case.get("changed_by"),
             "expected": case["expected"],
             "actual": result["status"],
             "machine_result": result["machine_result"],
             "reason": result["review_reason"] or result["message"],
         })
     comparable = [r for r in rows if r["recorded_9694fb3"] is not None]
-    changed = [r for r in comparable if r["recorded_9694fb3"] != r["expected"]]
     return {
         "cases": len(rows),
         "historical_cases": len(comparable),
-        # Baseline outcomes that were wrong under the rules as written at the time.
-        "historical_disagreements": sum(r["changed_by"] is None for r in changed),
-        # Baseline outcomes that changed because a later legal design decision changed the rule.
-        "design_changes": sum(r["changed_by"] is not None for r in changed),
+        "historical_disagreements": sum(r["recorded_9694fb3"] != r["expected"] for r in comparable),
         "current_disagreements": sum(r["actual"] != r["expected"] for r in rows),
         "results": rows,
     }
