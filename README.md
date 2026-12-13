@@ -1,25 +1,30 @@
 # China AIGC Legal-Clause-to-Control Framework
 
-**English** | [中文](README.zh-CN.md)
+**English** · [中文](README.zh-CN.md) · [Norm Explorer](https://yuxuancheng123-spec.github.io/china-aigc-compliance-evidence/explorer/) · [Boundary cases](examples/boundary-diagnostics.yml) · [Quick start](#quick-start) · [Portfolio](https://yuxuan-cheng-portfolio-next.vercel.app)
 
-> Turning selected Chinese AIGC regulations into traceable, human-reviewed, machine-readable compliance controls.
+**A system detects an AI label. Can it conclude that the label is prominent enough?** This research prototype separates the check for a label from the review of its prominence.
 
-![Python](https://img.shields.io/badge/python-3-3776AB?logo=python&logoColor=white)
-![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![JURIX 2026 short paper](https://img.shields.io/badge/JURIX%202026-short%20paper-6f42c1)
-[![CI](https://github.com/yuxuancheng123-spec/china-aigc-compliance-evidence/actions/workflows/ci.yml/badge.svg)](https://github.com/yuxuancheng123-spec/china-aigc-compliance-evidence/actions/workflows/ci.yml)
+An early version passed 21 designed cases. Of 11 subsequent counterexamples, **five produced a different outcome from the intended one**. For example, the evaluator accepted a prominence review marked “pass” even though the record did not identify the reviewer. The expected outcome is now human review.
 
-**Norm Explorer:** [interactive clause → control explorer](https://yuxuancheng123-spec.github.io/china-aigc-compliance-evidence/explorer/) &nbsp;|&nbsp; **Paper:** [JURIX 2026 short paper](paper/jurix2026/main.tex) · [full draft](paper/main.tex) &nbsp;|&nbsp; **Demo:** [AI Actor compliance demo](https://yuxuancheng123-spec.github.io/ai-generated-actor-compliance/web/) &nbsp;|&nbsp; **Portfolio:** [yuxuan-cheng-portfolio-next.vercel.app](https://yuxuan-cheng-portfolio-next.vercel.app)
+### Trace one decision
+
+1. Find `CTRL-AIGC-VISIBLE-LABEL-PROMINENCE` in the [control mapping](mappings/clause-to-control.yml) to see what evidence it requires.
+2. Look up `prominence_minimal_review_pass` in the [boundary cases](examples/boundary-diagnostics.yml). Compare the recorded outcome at `9694fb3` with the expected outcome.
+3. Inspect the [Python evaluator](src/evaluator.py). The tests check whether cases follow the intended review path. The underlying legal interpretation still needs independent assessment.
+
+[Full manuscript draft](paper/main.tex) · [Short draft](paper/jurix2026/main.tex) · [Companion project: AI actor reviews](https://github.com/yuxuancheng123-spec/ai-generated-actor-compliance)
+
+The drafts describe earlier research snapshots. The table below counts the files and records in the current repository. The actor prototype uses its own operational rules.
 
 ```mermaid
-flowchart LR
-    A["Chinese legal clause<br/>(legal-corpus/)"] --> B["Structured norm YAML<br/>(norms/)"]
-    B --> C["Human confirmation<br/>applicability + interpretation"]
-    C --> D["Machine-readable control<br/>(mappings/)"]
-    D --> E["Evaluator<br/>(src/evaluator.py)"]
-    E --> F["Machine result<br/>pass / fail / review / n.a."]
-    F --> G["Human final conclusion"]
+flowchart TD
+  A["Source clause"] --> B["Human interpretation and scope check"]
+  B --> C["Executable control"]
+  C --> D["Evidence check"]
+  D --> E["Record outcome or refer for review"]
 ```
+
+## Current scope
 
 | Artifact | Count |
 |---|---|
@@ -29,11 +34,8 @@ flowchart LR
 | Controls by final automation level | 2 fully · 1 partially · 9 human review |
 | Validation cases ([validation-cases.yml](examples/validation-cases.yml)) | 30 |
 | Boundary diagnostics ([boundary-diagnostics.yml](examples/boundary-diagnostics.yml)) | 13 |
-| Test modules / test functions ([tests/](tests/)) | 10 / 54 (plus 13 parametrized boundary cases) |
 
-A research framework for transforming selected Chinese AIGC legal provisions into traceable, reviewable, and machine-readable compliance controls.
-
-This repository studies how natural-language provisions from Chinese AIGC laws, regulations, and technical standards can be decomposed into structured legal norms and then translated into machine-readable controls. It does **not** try to be a user-facing compliance assessment product. The companion project [`ai-generated-actor-compliance`](https://github.com/yuxuancheng123-spec/ai-generated-actor-compliance) demonstrates how already-defined rules can be applied to concrete AI actor, digital human, and synthetic media cases. This repository focuses on the upstream research question: **where do the rules come from, and how can their legal interpretation be traced back to source clauses?**
+[![CI](https://github.com/yuxuancheng123-spec/china-aigc-compliance-evidence/actions/workflows/ci.yml/badge.svg)](https://github.com/yuxuancheng123-spec/china-aigc-compliance-evidence/actions/workflows/ci.yml)
 
 Current paper draft: [paper/main.tex](paper/main.tex). Its formal bibliography is maintained in [paper/references.bib](paper/references.bib); its planned independent-review materials are in [paper/review/](paper/review/).
 
