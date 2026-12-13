@@ -1,25 +1,30 @@
-# 中国 AIGC 法条到控制项转换框架
+# 中国 AIGC 法规研究：从法条到可执行的控制项
 
-[English](README.md) | **中文**
+[English](README.md) · **中文** · [浏览法条与规则](https://yuxuancheng123-spec.github.io/china-aigc-compliance-evidence/explorer/) · [查看反例](examples/boundary-diagnostics.yml) · [个人网站](https://yuxuan-cheng-portfolio-next.vercel.app)
 
-> 将选定的中国 AIGC 法规条款，转化为可追溯、经人工复核、机器可读的合规控制项。
+**系统发现画面上有 AI 标识，就能认定标识足够醒目吗？** 在这个原型中，程序可以检查标识是否存在。要判断标识是否醒目，还需要查看人工复核记录。
 
-![Python](https://img.shields.io/badge/python-3-3776AB?logo=python&logoColor=white)
-![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![JURIX 2026 short paper](https://img.shields.io/badge/JURIX%202026-short%20paper-6f42c1)
-[![CI](https://github.com/yuxuancheng123-spec/china-aigc-compliance-evidence/actions/workflows/ci.yml/badge.svg)](https://github.com/yuxuancheng123-spec/china-aigc-compliance-evidence/actions/workflows/ci.yml)
+早期版本通过了 21 个预设用例。随后设计的 11 个反例中，有 5 个用例的处理结果偏离了预期。例如，一条复核记录只有“通过”的结论，却没有记录复核人，旧版程序仍然放行。现在，这类情况会转交人工复核。
 
-**Norm Explorer：** [法条 → 控制项交互浏览](https://yuxuancheng123-spec.github.io/china-aigc-compliance-evidence/explorer/) &nbsp;|&nbsp; **论文：** [JURIX 2026 短论文](paper/jurix2026/main.tex) · [完整稿](paper/main.tex) &nbsp;|&nbsp; **Demo：** [AI 演员合规 Demo](https://yuxuancheng123-spec.github.io/ai-generated-actor-compliance/web/) &nbsp;|&nbsp; **作品集：** [yuxuan-cheng-portfolio-next.vercel.app](https://yuxuan-cheng-portfolio-next.vercel.app)
+### 如何核对这项研究
+
+1. 在[控制项映射表](mappings/clause-to-control.yml)中查找 `CTRL-AIGC-VISIBLE-LABEL-PROMINENCE`，查看它需要哪些证据。
+2. 在[边界测试](examples/boundary-diagnostics.yml)中找到 `prominence_minimal_review_pass`，对照旧版结果和当前预期。
+3. 查看[评估器](src/evaluator.py)如何处理证据。测试只能说明程序是否按预期分流，法律解释是否成立仍需独立评估。
+
+[论文长稿](paper/main.tex) · [论文短稿](paper/jurix2026/main.tex) · [应用项目：AI 演员授权审核](https://github.com/yuxuancheng123-spec/ai-generated-actor-compliance)
+
+两份文稿记录的是研究过程中的阶段性结果。下表列出当前仓库中的文件。演员审核原型使用独立的业务规则。
 
 ```mermaid
-flowchart LR
-    A["中国法规条款<br/>(legal-corpus/)"] --> B["结构化规范 YAML<br/>(norms/)"]
-    B --> C["人工确认<br/>适用性与法律解释"]
-    C --> D["机器可读控制项<br/>(mappings/)"]
-    D --> E["评估器<br/>(src/evaluator.py)"]
-    E --> F["机器结果<br/>pass / fail / review / n.a."]
-    F --> G["人工最终结论"]
+flowchart TD
+  A["法条原文"] --> B["人工解释与适用性确认"]
+  B --> C["可执行控制项"]
+  C --> D["证据检查"]
+  D --> E["记录结果或交由人工复核"]
 ```
+
+## 当前研究范围
 
 | 产出物 | 数量 |
 |---|---|
@@ -28,11 +33,9 @@ flowchart LR
 | 机器可读控制项（[clause-to-control.yml](mappings/clause-to-control.yml)） | 12 |
 | 按最终自动化程度划分的控制项 | 完全自动 2 · 部分自动 1 · 需人工复核 9 |
 | 验证用例（[validation-cases.yml](examples/validation-cases.yml)） | 30 |
-| 测试模块 / 测试函数（[tests/](tests/)） | 8 / 46 |
+| 边界测试（[boundary-diagnostics.yml](examples/boundary-diagnostics.yml)） | 13 |
 
-本项目是一个研究框架，用于把选定的中国 AIGC 法律条款转化为可追溯、可复核、机器可读的合规控制项。
-
-本仓库研究如何将中国 AIGC 相关法律、法规和技术标准中的自然语言条款，拆解为结构化法律规范，再转化为机器可读的控制项。它**并不**打算做成面向用户的合规评估产品。配套项目 [`ai-generated-actor-compliance`](https://github.com/yuxuancheng123-spec/ai-generated-actor-compliance) 展示的是如何把已定义好的规则应用到具体的 AI 演员、数字人和合成媒体场景中；本仓库关注的是上游的研究问题：**规则从哪里来，其法律解释如何追溯回原始条款？**
+[![CI](https://github.com/yuxuancheng123-spec/china-aigc-compliance-evidence/actions/workflows/ci.yml/badge.svg)](https://github.com/yuxuancheng123-spec/china-aigc-compliance-evidence/actions/workflows/ci.yml)
 
 当前论文稿：[paper/main.tex](paper/main.tex)。正式参考文献维护在 [paper/references.bib](paper/references.bib)；计划中的独立复核材料位于 [paper/review/](paper/review/)。
 
