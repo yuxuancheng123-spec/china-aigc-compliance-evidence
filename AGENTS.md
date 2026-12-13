@@ -8,7 +8,7 @@ A research prototype that turns selected Chinese AIGC provisions into machine-re
 
 ## Figures that must stay consistent
 
-These numbers appear in the README, the paper, the author's CV and portfolio site, and materials sent to an outside lawyer. Do not change them as a side effect. If a code change alters one, say so in the PR description and list every place that must be updated.
+These numbers are quoted in the README, the paper draft, and elsewhere. Do not change them as a side effect. If a code change alters one, say so in the PR description and list every place that must be updated.
 
 | Figure | Value | Source of truth |
 |---|---|---|
@@ -16,10 +16,10 @@ These numbers appear in the README, the paper, the author's CV and portfolio sit
 | Structured norms | 11 | `norms/` |
 | Controls | 13 | `mappings/clause-to-control.yml` |
 | Validation cases (current) | 31 | `examples/validation-cases.yml` |
-| Designed cases at the evaluated snapshot | 21, all passed | paper, Section 6 |
+| Designed cases at the evaluated snapshot | 21, all passed | paper draft |
 | Targeted counterexamples with a recorded baseline | 11 | `examples/boundary-diagnostics.yml` |
 | Counterexamples that deviated at the snapshot | 7 | `python -m src.replay` |
-| Defects behind those 7 | 5 | paper, Table 2 |
+| Defects behind those 7 | 5 | paper draft |
 | Boundary diagnostics in total | 13 (11 + 2 added with the fixes) | `examples/boundary-diagnostics.yml` |
 
 The 13 controls include the December 2026 legal design decisions: the complaint duty split into a standing mechanism control and a per-complaint handling control, the GB metadata first-write rule, the filing scope, and the negative-result rule. A version of `main` with 12 controls predates those decisions. Do not "correct" 13 back to 12.
@@ -29,7 +29,7 @@ Seven deviations map to five defects because two unattributed-review cases share
 ## Branches
 
 - `main`: code, data, and the Norm Explorer.
-- `paper/icail2027`: the ICAIL 2027 submission draft. The venue is double-blind. Keep the draft anonymous: no author name, no link to this repository or the author's site.
+- The paper draft lives on its own branch. Keep the draft anonymous: no author name and no link to this repository.
 
 ## Checks to run before opening a PR
 
