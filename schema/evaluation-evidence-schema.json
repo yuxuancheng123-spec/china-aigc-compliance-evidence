@@ -38,7 +38,8 @@
         "value": {},
         "reviewer_role": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "\\S"
         },
         "reviewer_name": {
           "type": [
@@ -48,7 +49,8 @@
         },
         "reviewed_at": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "\\S"
         },
         "review_note": {
           "type": "string"
@@ -75,7 +77,8 @@
         },
         "reviewer_role": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "\\S"
         },
         "reviewer_name": {
           "type": [
@@ -85,7 +88,8 @@
         },
         "reviewed_at": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "\\S"
         },
         "review_note": {
           "type": "string"

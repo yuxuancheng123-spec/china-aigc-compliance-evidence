@@ -76,12 +76,19 @@ def _base_result(
     }
 
 
+def _missing_attribution(record: dict) -> list[str]:
+    return [
+        key for key in ("reviewer_role", "reviewed_at")
+        if not isinstance(record.get(key), str) or not record[key].strip()
+    ]
+
+
 def _conditions_apply(control: dict, evidence: dict[str, Any]) -> str:
     human_fields = set(control.get("applicability", {}).get("human_confirmed_fields", []))
     for field, expected in control.get("applicability", {}).get("conditions", {}).items():
         if field in human_fields:
             continue
-        if field not in evidence:
+        if field not in evidence or type(evidence[field]) is not type(expected):
             return "review"
         if evidence[field] != expected:
             return "not_applicable"
@@ -103,11 +110,19 @@ def _check_human_confirmations(control: dict, evidence: dict[str, Any]) -> tuple
         missing = [key for key in ("confirmed", "value", "reviewer_role", "reviewed_at") if key not in record]
         if missing:
             return checked, f"human confirmation for {field} is incomplete: {', '.join(missing)}"
+        gaps = _missing_attribution(record)
+        if gaps:
+            return checked, f"human confirmation for {field} lacks attribution: {', '.join(gaps)}"
         if record["confirmed"] is not True:
             return checked, f"human confirmation for {field} is not complete"
         if field not in evidence:
             return checked, f"business evidence is missing human-confirmed field {field}"
-        if record["value"] != evidence[field]:
+        # JSON true and 1 compare equal in Python. A mistyped trigger must
+        # neither satisfy a Boolean confirmation nor dismiss the control.
+        conditions = control["applicability"]["conditions"]
+        if field in conditions and type(record["value"]) is not type(conditions[field]):
+            return checked, f"human confirmation has the wrong value type for {field}"
+        if type(record["value"]) is not type(evidence[field]) or record["value"] != evidence[field]:
             return checked, f"human confirmation value conflicts with business evidence for {field}"
     return checked, None
 
@@ -145,7 +160,7 @@ def _review_result(control: dict, evidence: dict[str, Any], machine_result: str,
             requires_human_confirmation=True, confirmations_checked=confirmations,
             human_review_key=review_key, review_reason=f"required human review '{review_key}' has not been completed",
         )
-    unattributed = [key for key in ("reviewer_role", "reviewed_at") if not review.get(key)]
+    unattributed = _missing_attribution(review)
     if unattributed:
         return _base_result(
             control, "review", control["outcomes"]["review"], machine_result=machine_result,
@@ -154,7 +169,7 @@ def _review_result(control: dict, evidence: dict[str, Any], machine_result: str,
             review_reason=f"required human review '{review_key}' lacks attribution: {', '.join(unattributed)}",
         )
     result = review.get("result")
-    if result not in {"pass", "fail"}:
+    if result not in ("pass", "fail"):
         return _base_result(
             control, "review", control["outcomes"]["review"], machine_result=machine_result,
             requires_human_confirmation=True, confirmations_checked=confirmations,
@@ -190,12 +205,18 @@ def _exception_applies(control: dict, evidence: dict[str, Any], confirmations: l
                 confirmations_checked=confirmations,
                 scope_result={"scope": exception["control_scope"], "status": status},
             )
+    except TypeError:
+        return _base_result(control, "review", control["outcomes"]["review"],
+                            review_reason="invalid exception evidence type", confirmations_checked=confirmations)
     except KeyError:
         return None
     return None
 
 
 def evaluate_control(control: dict, evidence: dict[str, Any]) -> dict:
+    # Normalize only blank text in the working copy. Preserve the submitted
+    # record and nonblank values for the audit trail.
+    evidence = {k: "" if isinstance(v, str) and not v.strip() else v for k, v in evidence.items()}
     applicability = _conditions_apply(control, evidence)
     if applicability != "applicable":
         return _base_result(control, applicability, control["outcomes"][applicability])
